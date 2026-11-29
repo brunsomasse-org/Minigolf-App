@@ -37,13 +37,13 @@ export default function HomeScreen() {
           <span className="btn-icon">⛳</span>
           Nouvelle partie
         </button>
-        <p className="home-note">18 trous · Scores 1–7</p>
+        <p className="home-note">18 trous · Scores 1–7 · Jusqu&apos;à 8 joueurs</p>
       </div>
 
       <div className="home-footer">
         <span>Cotonou, Bénin</span>
         <span className="dot">·</span>
-        <span>18 trous</span>
+        <span>Stroke-play officiel</span>
       </div>
     </div>
   );
