@@ -11,13 +11,13 @@ interface Props {
 }
 
 const SCORE_LABELS: Record<number, string> = {
-  1: 'Trou en un!',
-  2: 'Birdie',
-  3: '–',
-  4: 'Par',
-  5: '+1',
-  6: '+2',
-  7: '+3',
+  1: '1 coup',
+  2: '2 coups',
+  3: '3 coups',
+  4: '4 coups',
+  5: '5 coups',
+  6: '6 coups',
+  7: 'Max (7)',
 };
 
 export default function ScorePad({ playerName, playerColor, currentScore, onScore }: Props) {
