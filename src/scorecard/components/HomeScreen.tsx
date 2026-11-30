@@ -10,6 +10,13 @@ export default function HomeScreen() {
         <div className="umb-badge">UMB</div>
         <h1 className="home-title">Minigolf<br />Scorecard</h1>
         <p className="home-sub">Union des Minigolfeurs du Bénin</p>
+        <div className="home-rules-strip" aria-label="Règles de comptage">
+          <span>18 trous</span>
+          <span className="rules-sep">•</span>
+          <span>1 à 7 coups max</span>
+          <span className="rules-sep">•</span>
+          <span>Plus bas score</span>
+        </div>
       </div>
 
       <div className="home-actions">
@@ -19,7 +26,7 @@ export default function HomeScreen() {
             onClick={() => dispatch({ type: 'SET_VIEW', payload: 'scorecard' })}
           >
             <span className="btn-icon">▶</span>
-            Reprendre la partie
+            Reprendre la partie (Trou {tournament.currentHole})
           </button>
         )}
         {tournament?.status === 'finished' && (
@@ -37,13 +44,13 @@ export default function HomeScreen() {
           <span className="btn-icon">⛳</span>
           Nouvelle partie
         </button>
-        <p className="home-note">18 trous · Scores 1–7 · Jusqu&apos;à 8 joueurs</p>
+        <p className="home-note">Saisie rapide par trou · Jusqu&apos;à 8 joueurs</p>
       </div>
 
       <div className="home-footer">
         <span>Cotonou, Bénin</span>
         <span className="dot">·</span>
-        <span>Stroke-play officiel</span>
+        <span>Stroke-play minigolf</span>
       </div>
     </div>
   );

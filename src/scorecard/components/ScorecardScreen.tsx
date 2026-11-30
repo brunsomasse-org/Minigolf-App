@@ -14,28 +14,32 @@ export default function ScorecardScreen() {
 
   const setScore = (score: Score) => {
     dispatch({ type: 'SET_SCORE', payload: { hole: t.currentHole, playerId: player.id, score } });
-    // Auto-advance to next player
     if (activePlayer < t.players.length - 1) {
-      setTimeout(() => setActivePlayer(activePlayer + 1), 350);
+      setTimeout(() => setActivePlayer(activePlayer + 1), 320);
     }
   };
 
-  const goHole = (delta: number) => {
-    const next = t.currentHole + delta;
-    if (next < 1 || next > 18) return;
-    dispatch({ type: 'SET_HOLE', payload: next });
+  const goHole = (nextHole: number) => {
+    if (nextHole < 1 || nextHole > 18) return;
+    dispatch({ type: 'SET_HOLE', payload: nextHole });
     setActivePlayer(0);
   };
+
+  const allScoredOnCurrentHole = t.players.every((p) => currentHoleData.scores[p.id] != null);
 
   const holesCompleted = t.holeScores.filter(
     (h) => t.players.every((p) => h.scores[p.id] != null)
   ).length;
 
   return (
-    <div className="scorecard-screen">
-      {/* Hole navigation header */}
+    <div className="scorecard-screen anim-fade-in">
       <div className="hole-header">
-        <button className="hole-nav-btn" onClick={() => goHole(-1)} disabled={t.currentHole === 1}>
+        <button
+          type="button"
+          className="hole-nav-btn"
+          onClick={() => goHole(t.currentHole - 1)}
+          disabled={t.currentHole === 1}
+        >
           ‹
         </button>
         <div className="hole-info">
@@ -43,12 +47,16 @@ export default function ScorecardScreen() {
           <span className="hole-number">{t.currentHole}</span>
           <span className="hole-of">/ 18</span>
         </div>
-        <button className="hole-nav-btn" onClick={() => goHole(1)} disabled={t.currentHole === 18}>
+        <button
+          type="button"
+          className="hole-nav-btn"
+          onClick={() => goHole(t.currentHole + 1)}
+          disabled={t.currentHole === 18}
+        >
           ›
         </button>
       </div>
 
-      {/* Progress bar */}
       <div className="progress-bar-track">
         <div
           className="progress-bar-fill"
@@ -56,18 +64,22 @@ export default function ScorecardScreen() {
         />
       </div>
 
-      {/* Player tabs */}
       <div className="player-tabs">
         {t.players.map((p, i) => {
           const s = currentHoleData.scores[p.id];
+          const isTurn = activePlayer === i;
           return (
             <button
               key={p.id}
-              className={`player-tab ${activePlayer === i ? 'active' : ''}`}
+              type="button"
+              className={`player-tab ${isTurn ? 'active' : ''}`}
               onClick={() => setActivePlayer(i)}
-              style={activePlayer === i ? { borderBottomColor: p.color } : {}}
+              style={isTurn ? { borderBottomColor: p.color } : {}}
             >
-              <div className="tab-avatar" style={{ background: p.color }}>
+              <div
+                className={`tab-avatar ${isTurn ? 'is-turn' : ''}`}
+                style={{ background: p.color }}
+              >
                 {p.name.charAt(0).toUpperCase()}
               </div>
               {s != null && (
@@ -78,7 +90,6 @@ export default function ScorecardScreen() {
         })}
       </div>
 
-      {/* Score entry */}
       <div className="score-area">
         <ScorePad
           playerId={player.id}
@@ -88,9 +99,19 @@ export default function ScorecardScreen() {
           hole={t.currentHole}
           onScore={setScore}
         />
+
+        {allScoredOnCurrentHole && t.currentHole < 18 && (
+          <button
+            type="button"
+            className="next-hole-banner anim-pop-in"
+            onClick={() => goHole(t.currentHole + 1)}
+          >
+            <span>Trou {t.currentHole} validé</span>
+            <strong>Trou {t.currentHole + 1} →</strong>
+          </button>
+        )}
       </div>
 
-      {/* Hole summary row */}
       <div className="hole-summary">
         {t.players.map((p) => {
           const s = currentHoleData.scores[p.id];
@@ -108,10 +129,10 @@ export default function ScorecardScreen() {
         })}
       </div>
 
-      {/* Finish button */}
       {holesCompleted === 18 && (
         <button
-          className="btn-primary finish-btn"
+          type="button"
+          className="btn-primary finish-btn anim-pop-in"
           onClick={() => dispatch({ type: 'FINISH_TOURNAMENT' })}
         >
           Voir le classement final →
