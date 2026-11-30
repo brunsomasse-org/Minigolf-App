@@ -8,10 +8,7 @@ export default function Home() {
   return (
     <div className="page-home">
       <section className="hero">
-        <div className="hero-photo-placeholder" aria-hidden="true">
-          <span className="img-placeholder-icon">📷</span>
-          <span className="img-placeholder-label">{t('placeholder.heroPhoto')}</span>
-        </div>
+        <div className="hero-fairway-backdrop" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-logo-badge">
             <img src="/images/umb-logo.png" alt="UMB" />
@@ -37,11 +34,13 @@ export default function Home() {
       <FairwayDivider />
 
       <section className="section section-mission">
-        <span className="eyebrow">{t('home.mission.eyebrow')}</span>
-        <h2 className="section-title">{t('home.mission.title')}</h2>
-        <div className="mission-grid">
-          <p>{t('home.mission.p1')}</p>
-          <p>{t('home.mission.p2')}</p>
+        <div className="mission-panel">
+          <span className="eyebrow">{t('home.mission.eyebrow')}</span>
+          <h2 className="section-title">{t('home.mission.title')}</h2>
+          <div className="mission-grid">
+            <p>{t('home.mission.p1')}</p>
+            <p>{t('home.mission.p2')}</p>
+          </div>
         </div>
       </section>
 
@@ -77,7 +76,7 @@ export default function Home() {
             <h2>{t('home.cta.title')}</h2>
             <p>{t('home.cta.body')}</p>
           </div>
-          <Link to="/app" className="btn-site btn-site-primary">
+          <Link to="/app" className="btn-site btn-site-gold">
             {t('home.cta.button')}
           </Link>
         </div>
