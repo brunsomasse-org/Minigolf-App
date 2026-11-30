@@ -12,9 +12,12 @@ function AppInner() {
 
   return (
     <div className="app-shell">
-      <Link to="/" className="app-exit-link" aria-label="Retour au site UMB">
-        ← umb.bj
-      </Link>
+      <div className="app-topbar">
+        <Link to="/" className="app-exit-link" aria-label="Retour au site UMB">
+          ← umb.bj
+        </Link>
+        <span className="app-live-pill">18 TROUS · MAX 7</span>
+      </div>
       <div className="screen-content">
         {activeView === 'home' && <HomeScreen />}
         {activeView === 'setup' && <SetupScreen />}
