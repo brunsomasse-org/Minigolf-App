@@ -26,7 +26,7 @@ export default function ScorePad({ playerName, playerColor, currentScore, onScor
   const handleScore = (s: number) => {
     setFlash(s);
     onScore(s as Score);
-    setTimeout(() => setFlash(null), 400);
+    setTimeout(() => setFlash(null), 420);
   };
 
   return (
@@ -39,20 +39,24 @@ export default function ScorePad({ playerName, playerColor, currentScore, onScor
           <span className="player-chip-name">{playerName}</span>
         </div>
         {currentScore !== null && (
-          <div className="current-score-badge" style={{ background: playerColor }}>
+          <div
+            className={`current-score-badge ${currentScore === 1 ? 'is-ace' : ''}`}
+            style={{ background: playerColor }}
+          >
             {currentScore}
           </div>
         )}
       </div>
 
-      <div className="score-grid">
+      <div className="score-grid" role="group" aria-label="Nombre de coups (1 à 7)">
         {[1, 2, 3, 4, 5, 6, 7].map((s) => {
           const isSelected = currentScore === s;
           const isFlashing = flash === s;
           return (
             <button
               key={s}
-              className={`score-btn ${isSelected ? 'selected' : ''} ${isFlashing ? 'flash' : ''}`}
+              type="button"
+              className={`score-btn ${isSelected ? 'selected' : ''} ${isFlashing ? 'flash anim-tap' : ''} ${s === 1 ? 'is-ace-btn' : ''} ${s === 7 ? 'is-max' : ''}`}
               style={isSelected ? { background: playerColor, borderColor: playerColor } : {}}
               onClick={() => handleScore(s)}
             >
