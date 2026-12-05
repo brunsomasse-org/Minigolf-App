@@ -41,22 +41,26 @@ jobs:
           tags: minigolf-app:test-${{ github.sha }}
 
       - name: Run Trivy Container Image Scan
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: minigolf-app:test-${{ github.sha }}
-          format: "table"
-          exit-code: "1"
-          ignore-unfixed: true
-          vuln-type: "os,library"
-          severity: "CRITICAL,HIGH"
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --format table \
+            --exit-code 1 \
+            --ignore-unfixed \
+            --vuln-type os,library \
+            --severity CRITICAL,HIGH \
+            minigolf-app:test-${{ github.sha }}
 
       - name: Run Trivy Filesystem, Dockerfile & Secret Scan
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: "fs"
-          scan-ref: "."
-          scanners: "vuln,secret,misconfig"
-          format: "table"
-          exit-code: "1"
-          ignore-unfixed: true
-          severity: "CRITICAL,HIGH"
+        run: |
+          docker run --rm \
+            -v "$PWD":/workspace \
+            -w /workspace \
+            aquasec/trivy:latest fs \
+            --scanners vuln,secret,misconfig \
+            --format table \
+            --exit-code 1 \
+            --ignore-unfixed \
+            --severity CRITICAL,HIGH \
+            .
