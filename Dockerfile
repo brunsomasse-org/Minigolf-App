@@ -17,6 +17,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Copy built static files from builder
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-USER nonroot
+# cgr.dev/chainguard/nginx already runs as non-root (UID 65532 / user "nginx")
+USER 65532:65532
 
 EXPOSE 8080
